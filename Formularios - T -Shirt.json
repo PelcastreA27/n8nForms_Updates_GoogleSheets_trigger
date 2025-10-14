@@ -1,0 +1,776 @@
+{
+  "name": "Formularios - T -Shirt",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1680,
+        -96
+      ],
+      "id": "5d892255-1e85-4a17-87c3-e73caafbabf0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ",
+          "mode": "list",
+          "cachedResultName": "T-Shirt Respuestas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788330807,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ/edit#gid=1788330807"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1344,
+        -96
+      ],
+      "id": "0d92ed6c-a9fd-4a72-b01d-7ef9974b2de9",
+      "name": "Obtener Solicitudes de Camisetas",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uHekMQZc0cknIlSv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "173487cb-133b-4d51-93c4-da4be301ce99",
+              "leftValue": "={{ $json['Email Address'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2d391c18-6c8f-43a1-b781-cd1558a6247b",
+              "leftValue": "={{ $json['Fecha Verificación'] }}",
+              "rightValue": true,
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -1152,
+        -96
+      ],
+      "id": "61d4b683-86d7-4304-a56b-8e289be01657",
+      "name": "Filtrar Registros Sin Correo Electrónico"
+    },
+    {
+      "parameters": {
+        "content": "## Google Sheet  \nLeer y Filtrar Solicitudes",
+        "height": 304,
+        "width": 416,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1392,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "035420bd-4b82-46e1-b962-65426e055dc8",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1irpP9z85kbtUHTjpKIhIhOlS48XHX0cIkvU_GmhijOI",
+          "mode": "list",
+          "cachedResultName": "Inventario Camisetas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1irpP9z85kbtUHTjpKIhIhOlS48XHX0cIkvU_GmhijOI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1irpP9z85kbtUHTjpKIhIhOlS48XHX0cIkvU_GmhijOI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -736,
+        -96
+      ],
+      "id": "e959552d-f777-41c9-b6f4-45b205f53dbf",
+      "name": "Obtener Inventario",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uHekMQZc0cknIlSv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Google Sheet \nObtener Inventario",
+        "height": 416,
+        "width": 528,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "e445f5b9-a3f5-4baa-b5b4-4f17f3ec79f8",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Filtro de Inventario.\n\nAgrupación Solo hace una consulta a Google Sheet",
+        "height": 432,
+        "width": 160,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -960,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "93db7589-c2b1-4d1a-8395-b7ac6fe2bc75",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        -96
+      ],
+      "id": "5224a39e-d0be-40e4-bd44-b0188243d51f",
+      "name": "Agrupar Inventario"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        -96
+      ],
+      "id": "e6f1a72d-243f-46dc-9d3c-d9d7eb50cafb",
+      "name": "Agrupar Solicitudes"
+    },
+    {
+      "parameters": {
+        "jsCode": "const filteredEmails = [];\n\n// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  console.log(item);\n if(item.json['Email Address']){\n   filteredEmails.push(item);\n }\n  //item.json.myNewField = index;\n}\n\nreturn filteredEmails;\n\n//return $input.all().filter((item) => !! item.json['Email Address'])"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1472,
+        -368
+      ],
+      "id": "8a5652b1-ec19-4b3d-95bc-a3eb4fb60fce",
+      "name": "Filtrar registros con correo electrónico"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all(); //Lo que viene del nodo anterior\nconst inventory = items.map((item) => item.json.data).flat(); \nconst newOrders = $('Agrupar Solicitudes').first().json.data;\n\nfor (const newOrder of newOrders) {\n  const sizeProduct = inventory.find(item => item.Talla === newOrder['Shirt size']);\n\n  // No se encuentra el producto por talla\n  if ( !sizeProduct ) continue;\n  \n  if ( !sizeProduct.Inventario ) continue;\n\n  // No hay existencias\n  if ( sizeProduct.Inventario <= 0) continue;\n\n  // Esto muta el item en el arreglo\n  sizeProduct.Inventario--;\n  newOrder.isSuccess = true;\n  \n}\n\n\n\nreturn {\n  inventory: inventory,\n  orders: newOrders,\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        -96
+      ],
+      "id": "a619e49e-207a-4184-82f4-95ed341895c0",
+      "name": "Reducir Inventario"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "orders",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        -96
+      ],
+      "id": "6a70e4eb-35cb-4ff1-882d-df08065ed8e0",
+      "name": "Extraer Detalle de Ordenes"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ",
+          "mode": "list",
+          "cachedResultName": "T-Shirt Respuestas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788330807,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ/edit#gid=1788330807"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email Address": "={{ $json['Email Address'] }}",
+            "Fecha Verificación": "={{ $now }}",
+            "Verificado": "={{ !!$json.isSuccess }}"
+          },
+          "matchingColumns": [
+            "Email Address"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Shirt size",
+              "displayName": "Shirt size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Comentarios Adicionales",
+              "displayName": "Comentarios Adicionales",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Verificado",
+              "displayName": "Verificado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha Verificación",
+              "displayName": "Fecha Verificación",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        -96
+      ],
+      "id": "49e42ad9-e7e2-4f0f-adca-ae1e634b1f54",
+      "name": "Actualizar Ordenes",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uHekMQZc0cknIlSv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "inventory",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        112
+      ],
+      "id": "16117a7a-ece6-4690-b25f-700e590e1188",
+      "name": "Extraer Detalles De Inventario"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1irpP9z85kbtUHTjpKIhIhOlS48XHX0cIkvU_GmhijOI",
+          "mode": "list",
+          "cachedResultName": "Inventario Camisetas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1irpP9z85kbtUHTjpKIhIhOlS48XHX0cIkvU_GmhijOI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1irpP9z85kbtUHTjpKIhIhOlS48XHX0cIkvU_GmhijOI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "Inventario": "={{ $json.Inventario }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Producto",
+              "displayName": "Producto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Talla",
+              "displayName": "Talla",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inventario",
+              "displayName": "Inventario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        112
+      ],
+      "id": "7452e969-c000-4de1-bb03-562d0d25cece",
+      "name": "Actualizar Inventario",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uHekMQZc0cknIlSv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Actualizar Inventario",
+        "height": 272,
+        "width": 496,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -192,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "e535f8e7-0c7c-4026-8b7e-e79c94b97a92",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Actualizar Respuestas\n",
+        "height": 288,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -192,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "80b312e7-89f4-4d91-8eff-cb7a889304a2",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        576,
+        -16
+      ],
+      "id": "dde18608-8630-4bec-969f-b21a57d10eac",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sendTo": "pelcortes@gmail.com",
+        "subject": "Actualización de camisetas",
+        "message": "=<!DOCTYPE html> <html lang=\"es\"> <head>   <meta charset=\"UTF-8\">   <title>Notificación de actualización</title> </head> <body style=\"font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 30px; text-align: center;\">   <div style=\"max-width: 500px; margin: auto; background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);\">     <h2 style=\"color: #333;\">Notificación de actualización</h2>     <p style=\"font-size: 16px; color: #555;\">       El proceso de <strong>actualización de camisetas</strong> ha finalizado correctamente.     </p>  \n<p>Fecha: <strong> {{ $json['Fecha Verificación'] }} </strong> </p>\n<p style=\"font-size: 15px; color: #777;\">       Gracias por tu atención.     </p>  \n\n<h1>Cambios </h1>\n{{ $('Reducir Inventario').item.json.inventory.map(item => item.Talla).join(', ') }}\n\n<h1>Personas</h1>\n{{ $('Reducir Inventario').item.json.orders.map(item => item.Nombre).join(', ')}}\n\n</div> </body> </html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1104,
+        -16
+      ],
+      "id": "f2abd431-283f-42b2-8e8d-701342a47375",
+      "name": "Send a message",
+      "webhookId": "ee3e1a81-b038-49bd-9321-33425f92033b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "irHs5qZUSj8jQ927",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        -368
+      ],
+      "id": "3f62e31d-02d6-413d-8d6e-f4110aa47644",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ",
+          "mode": "list",
+          "cachedResultName": "T-Shirt Respuestas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788330807,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aCeqNPAm89Bw8WMROdDfwJj-f1GEwrVjVdsKpAOKrnQ/edit#gid=1788330807"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1536,
+        128
+      ],
+      "id": "276f79d8-fd5e-4ed5-8c86-0bcdb3ceaff4",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "gx7JwfmWtY1fFPkQ",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        832,
+        -16
+      ],
+      "id": "5baa65a0-c9a2-4a0b-be8d-a462ce7b537b",
+      "name": "Agregar Flujos"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "Obtener Solicitudes de Camisetas": {
+      "main": [
+        [
+          {
+            "node": "Filtrar Registros Sin Correo Electrónico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar Registros Sin Correo Electrónico": {
+      "main": [
+        [
+          {
+            "node": "Agrupar Solicitudes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Inventario": {
+      "main": [
+        [
+          {
+            "node": "Agrupar Inventario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrupar Solicitudes": {
+      "main": [
+        [
+          {
+            "node": "Obtener Inventario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrupar Inventario": {
+      "main": [
+        [
+          {
+            "node": "Reducir Inventario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reducir Inventario": {
+      "main": [
+        [
+          {
+            "node": "Extraer Detalle de Ordenes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extraer Detalles De Inventario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Detalle de Ordenes": {
+      "main": [
+        [
+          {
+            "node": "Actualizar Ordenes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Detalles De Inventario": {
+      "main": [
+        [
+          {
+            "node": "Actualizar Inventario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar Inventario": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Actualizar Ordenes": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Agregar Flujos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Obtener Solicitudes de Camisetas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agregar Flujos": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "54c46abc-f088-4eda-845c-f4ad59fa27bf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f613b999ff24349e1329449be06c463433185df4d5e10f36462d0fe0c392b315"
+  },
+  "id": "v0y5f8IMOOK8uH80",
+  "tags": []
+}
